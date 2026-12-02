@@ -380,6 +380,7 @@
     padding: 6px 14px; font: inherit; font-weight: 800; cursor: pointer;
   }
   .previewbar[hidden] { display: none; }
+  .reset-wrap { text-align: center; margin-top: 28px; position: relative; z-index: 1; }
   footer { text-align: center; color: var(--muted); margin-top: 26px; font-size: .88rem; position: relative; z-index: 1; }
 </style>
 </head>
@@ -401,12 +402,13 @@
 
 <div class="previewbar" id="previewbar" hidden>
   <span id="previewtext"></span>
-  <button id="resetbtn">Alle Türen wieder schließen</button>
 </div>
 
 <div class="cal-wrap">
   <main class="calendar" id="calendar"></main>
 </div>
+
+<div class="reset-wrap"><button class="btn" id="resetbtn">Alle Türen wieder schließen</button></div>
 
 <footer>Frohe Weihnachten wünschen Lurch 1, Lurch 2 und der Halbe! 🎄</footer>
 
@@ -1879,9 +1881,13 @@ if (preview) {
   document.getElementById("previewtext").textContent = urlTest
     ? `Testmodus: simuliert wird der ${maxDay}. Dezember.`
     : "Vorschau: Alle Türen sind offen (nichts wird gespeichert).";
-  document.getElementById("resetbtn").onclick = () =>
-    document.querySelectorAll(".slot.open").forEach((s, i) => setTimeout(() => { swing(s); s.classList.remove("open"); }, i * 40));
 }
+
+/* ---------- Alle Türen wieder schließen ---------- */
+document.getElementById("resetbtn").onclick = () => {
+  opened.clear(); saveOpened(opened);
+  document.querySelectorAll(".slot.open").forEach((s, i) => setTimeout(() => { swing(s); s.classList.remove("open"); }, i * 40));
+};
 
 /* ---------- Lichterkette ---------- */
 (function lights() {
